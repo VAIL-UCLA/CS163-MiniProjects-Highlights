@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<title>CS 163 Mini Projects</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f6f7f9; color: #1f2937; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+header { background: #ffffff; padding: 1.5rem 2rem; text-align: center; border-bottom: 1px solid #e5e7eb; }
+header h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; color: #111827; }
+header .sub { margin-top: 0.35rem; font-size: 1.05rem; color: #6b7280; }
+section + section { margin-top: 2.25rem; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 0.75rem; }
+.section-head h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; color: #111827; }
+.site-stats { display: flex; gap: 1.5rem; font-size: 0.9rem; color: #6b7280; }
+.site-stats strong { color: #111827; font-weight: 600; }
+main { max-width: 1000px; margin: 1.75rem auto; padding: 0 1rem; }
+.info-note { background: #eff6ff; border: 1px solid #dbeafe; border-left: 3px solid #3b82f6; border-radius: 6px; padding: 0.75rem 1rem; margin-bottom: 1.5rem; font-size: 0.875rem; color: #475569; line-height: 1.5; }
+.panel-wrap { position: relative; margin-bottom: 1.5rem; }
+.panel { max-height: 366px; overflow-y: scroll; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; }
+.panel-wrap::after { content: ''; position: absolute; left: 1px; right: 15px; bottom: 1px; height: 34px; border-radius: 0 0 8px 8px; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.92) 90%); pointer-events: none; transition: opacity .2s; }
+.panel-wrap.end::after { opacity: 0; }
+.panel::-webkit-scrollbar { width: 14px; }
+.panel::-webkit-scrollbar-track { background: #f1f5f9; border-left: 1px solid #e5e7eb; border-radius: 0 8px 8px 0; }
+.panel::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 7px; border: 3px solid #f1f5f9; }
+.panel::-webkit-scrollbar-thumb:hover { background: #64748b; }
+@supports not selector(::-webkit-scrollbar) { .panel { scrollbar-color: #94a3b8 #f1f5f9; } }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #eef0f3; }
+th { position: sticky; top: 0; z-index: 1; background: #f9fafb; box-shadow: 0 1px 0 #e5e7eb; color: #6b7280; font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+td { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: #f3f6fb; }
+.rank-1, .rank-2, .rank-3 { font-weight: 700; }
+tr.ref-agent { font-style: italic; }
+tr.ref-baseline, tr.ref-baseline:hover { background: #eef1f5; }
+tr.ref-medium, tr.ref-medium:hover { background: #fdf6dc; }
+tr.ref-hard, tr.ref-hard:hover { background: #fde8e6; }
+.ref-badge { font-size: 0.7rem; font-style: normal; padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: middle; font-weight: 600; letter-spacing: 0.03em; }
+.ref-badge-baseline { background: #64748b; color: #fff; } .ref-badge-medium { background: #d99a06; color: #fff; } .ref-badge-hard { background: #dc4c3e; color: #fff; }
+button.play { font: inherit; font-size: 0.85rem; background: #ffffff; color: #1d4ed8; border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 11px; cursor: pointer; }
+button.play:hover { background: #eff6ff; border-color: #93c5fd; }
+#modal { position: fixed; inset: 0; background: rgba(15,23,42,0.7); display: none; align-items: center; justify-content: center; z-index: 10; }
+#modal.open { display: flex; }
+#modal div { max-width: 1000px; width: 92vw; }
+#modal video { width: 100%; display: block; background: #000; border-radius: 8px; }
+#modal p { margin-top: 0.5rem; color: #e2e8f0; text-align: center; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header>
+<h1>CS 163 Mini Projects</h1>
+<p class="sub">2026 Fall Quarter</p>
+</header>
+<main>
+<section>
+<div class="section-head"><h2>Sidewalk Navigation</h2><div class="site-stats"><span><strong>64</strong> Models</span><span><strong>80</strong> Routes</span></div></div>
+<div class="panel-wrap"><div class="panel">
+<table>
+<thead><tr><th>Rank</th><th>Name</th><th>Success</th><th>Collisions</th><th>Average Speed</th><th>Video</th></tr></thead>
+<tbody>
+<tr class=""><td><span class="rank-1">🥇</span></td><td>Sid Chatterjee</td><td>85.0%</td><td>10.0%</td><td>0.93</td><td><button class="play" data-src="videos/hard_beverly_hills_intersection_1_chatterjeesid.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="rank-2">🥈</span></td><td>Injun Choi</td><td>83.8%</td><td>7.5%</td><td>0.71</td><td><button class="play" data-src="videos/hard_2026-07-10-080807_0_choiinjun.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="rank-3">🥉</span></td><td>Richard Cai</td><td>82.5%</td><td>3.8%</td><td>1.32</td><td><button class="play" data-src="videos/heldout_midvale_7_cairichard.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="rank-3">🥉</span></td><td>Kevin Chen</td><td>82.5%</td><td>11.2%</td><td>1.29</td><td><button class="play" data-src="videos/heldout_triangle_1_chenkevin.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">5</span></td><td>Sibo Tao</td><td>80.0%</td><td>7.5%</td><td>0.86</td><td><button class="play" data-src="videos/hard_beverly_hills_intersection_1_taosibo.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class="ref-agent ref-hard"><td><span class="">6</span></td><td>FlowPilot <span class="ref-badge ref-badge-hard">Ref: FlowPilot</span></td><td>73.8%</td><td>12.5%</td><td>2.12</td><td><button class="play" data-src="videos/heldout_9am_1_ref_flowpilot.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">7</span></td><td>Ryan Chang</td><td>71.2%</td><td>13.8%</td><td>0.59</td><td><button class="play" data-src="videos/heldout_midvale_7_changryan.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">8</span></td><td>Jeffrey Luo</td><td>70.0%</td><td>10.0%</td><td>1.16</td><td><button class="play" data-src="videos/heldout_triangle_1_luojeffrey.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">8</span></td><td>Christina Wang</td><td>70.0%</td><td>11.2%</td><td>1.00</td><td><button class="play" data-src="videos/heldout_9am_1_wangchristina.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">10</span></td><td>Sahil Gattu</td><td>68.8%</td><td>18.8%</td><td>0.57</td><td><button class="play" data-src="videos/hard_beverly_hills_intersection_1_gattusahil.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">11</span></td><td>Clark Peng</td><td>56.2%</td><td>8.8%</td><td>1.15</td><td><button class="play" data-src="videos/heldout_midvale_7_pengclark.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">11</span></td><td>Alexander Hu</td><td>56.2%</td><td>22.5%</td><td>0.58</td><td><button class="play" data-src="videos/hard_2026-07-10-080807_0_hualexander.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class="ref-agent ref-medium"><td><span class="">13</span></td><td>S2E <span class="ref-badge ref-badge-medium">Ref: S2E</span></td><td>52.5%</td><td>21.2%</td><td>0.98</td><td><button class="play" data-src="videos/heldout_9am_1_ref_s2e.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">14</span></td><td>Jonathan Liu</td><td>51.2%</td><td>28.8%</td><td>1.03</td><td><button class="play" data-src="videos/heldout_midvale_7_liujonathan.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">15</span></td><td>Saiya Shah</td><td>47.5%</td><td>25.0%</td><td>1.22</td><td><button class="play" data-src="videos/hard_2026-07-10-080807_1_shahsaiya.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">15</span></td><td>Yonatan Ahituv</td><td>47.5%</td><td>31.2%</td><td>0.46</td><td><button class="play" data-src="videos/heldout_triangle_1_ahituvyonatan.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">17</span></td><td>Amal Padhye</td><td>46.2%</td><td>28.8%</td><td>0.75</td><td><button class="play" data-src="videos/heldout_midvale_7_padhyeamal.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">18</span></td><td>Michelle Wang</td><td>41.2%</td><td>35.0%</td><td>1.03</td><td><button class="play" data-src="videos/hard_2026-07-10-080807_0_wangmichelle.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">19</span></td><td>Charlton Shih</td><td>40.0%</td><td>32.5%</td><td>1.16</td><td><button class="play" data-src="videos/heldout_9am_1_shihcharlton.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">20</span></td><td>Zach Shamieh</td><td>38.8%</td><td>28.8%</td><td>0.82</td><td><button class="play" data-src="videos/heldout_midvale_7_shamiehzach.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">20</span></td><td>Tyson Bates</td><td>38.8%</td><td>40.0%</td><td>1.19</td><td><button class="play" data-src="videos/hard_2026-07-10-080807_0_batestyson.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">22</span></td><td>Ehram Subhan</td><td>37.5%</td><td>23.8%</td><td>1.42</td><td><button class="play" data-src="videos/hard_2026-07-10-080807_1_subhanehram.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">22</span></td><td>Daniel Wu</td><td>37.5%</td><td>32.5%</td><td>0.67</td><td><button class="play" data-src="videos/heldout_triangle_1_wudaniel.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">24</span></td><td>Jaehoon Choi</td><td>35.0%</td><td>38.8%</td><td>1.30</td><td><button class="play" data-src="videos/heldout_9am_1_choijaehoon.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">24</span></td><td>Emma Zhang</td><td>35.0%</td><td>40.0%</td><td>1.29</td><td><button class="play" data-src="videos/heldout_midvale_7_zhangemma.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">26</span></td><td>Timothy Gurevich</td><td>33.8%</td><td>42.5%</td><td>1.21</td><td><button class="play" data-src="videos/heldout_triangle_1_gurevichtimothy.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">27</span></td><td>Jonathan Pearson</td><td>32.5%</td><td>41.2%</td><td>1.13</td><td><button class="play" data-src="videos/heldout_triangle_1_pearsonjonathan.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">28</span></td><td>Andy Peng</td><td>31.2%</td><td>35.0%</td><td>1.30</td><td><button class="play" data-src="videos/heldout_midvale_7_pengandy.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">28</span></td><td>Sehaj Sethi</td><td>31.2%</td><td>40.0%</td><td>1.25</td><td><button class="play" data-src="videos/heldout_9am_1_sethisehaj.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">28</span></td><td>Kashyap Varma Kanumuri</td><td>31.2%</td><td>42.5%</td><td>1.31</td><td><button class="play" data-src="videos/heldout_triangle_1_kanumurikashyapvarma.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">31</span></td><td>Lily Zhao</td><td>30.0%</td><td>30.0%</td><td>1.16</td><td><button class="play" data-src="videos/heldout_midvale_7_zhaolily.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">31</span></td><td>Aiden Wong</td><td>30.0%</td><td>40.0%</td><td>1.29</td><td><button class="play" data-src="videos/heldout_9am_1_wongaiden.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">31</span></td><td>Luke Zeng</td><td>30.0%</td><td>42.5%</td><td>1.27</td><td><button class="play" data-src="videos/hard_2026-07-10-080807_0_zengluke.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">34</span></td><td>Franklong Wang</td><td>28.8%</td><td>35.0%</td><td>1.39</td><td><button class="play" data-src="videos/heldout_midvale_7_wangfranklong.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">34</span></td><td>Jacob Kadari</td><td>28.8%</td><td>36.2%</td><td>1.30</td><td><button class="play" data-src="videos/heldout_triangle_1_kadarijacob.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">34</span></td><td>Amy Sun</td><td>28.8%</td><td>40.0%</td><td>1.38</td><td><button class="play" data-src="videos/heldout_9am_1_sunamy.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">34</span></td><td>Anthony Zhao</td><td>28.8%</td><td>43.8%</td><td>1.25</td><td><button class="play" data-src="videos/heldout_midvale_7_zhaoanthony.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">38</span></td><td>Daniel Luan</td><td>26.2%</td><td>36.2%</td><td>1.19</td><td><button class="play" data-src="videos/heldout_triangle_1_luandaniel.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">38</span></td><td>Yancy Wang</td><td>26.2%</td><td>36.2%</td><td>1.14</td><td><button class="play" data-src="videos/heldout_triangle_1_wangyancy.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">38</span></td><td>Jeffrey Liu</td><td>26.2%</td><td>41.2%</td><td>1.35</td><td><button class="play" data-src="videos/heldout_9am_1_liujeffrey.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">38</span></td><td>Riya Patil</td><td>26.2%</td><td>46.2%</td><td>1.37</td><td><button class="play" data-src="videos/heldout_midvale_7_patilriya.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">42</span></td><td>Emily Wei</td><td>25.0%</td><td>28.8%</td><td>1.22</td><td><button class="play" data-src="videos/heldout_triangle_1_weiemily.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">42</span></td><td>Justin Chen</td><td>25.0%</td><td>30.0%</td><td>1.23</td><td><button class="play" data-src="videos/heldout_triangle_1_chenjustin.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">42</span></td><td>Mingen Li</td><td>25.0%</td><td>31.2%</td><td>1.21</td><td><button class="play" data-src="videos/heldout_midvale_7_limingen.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">45</span></td><td>Renjie Qu</td><td>23.8%</td><td>42.5%</td><td>1.33</td><td><button class="play" data-src="videos/heldout_midvale_7_qurenjie.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">45</span></td><td>Robert Spataru</td><td>23.8%</td><td>45.0%</td><td>0.75</td><td><button class="play" data-src="videos/heldout_midvale_7_spatarurobert.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">47</span></td><td>Elgin Vuong</td><td>22.5%</td><td>28.8%</td><td>1.07</td><td><button class="play" data-src="videos/heldout_midvale_7_vuongelgin.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">47</span></td><td>Vivaan Matapurkar</td><td>22.5%</td><td>43.8%</td><td>1.12</td><td><button class="play" data-src="videos/heldout_midvale_7_matapurkarvivaan.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">47</span></td><td>Savio Joseph</td><td>22.5%</td><td>47.5%</td><td>1.34</td><td><button class="play" data-src="videos/heldout_9am_1_josephsavio.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">50</span></td><td>Ashley Torres</td><td>21.2%</td><td>28.8%</td><td>1.27</td><td><button class="play" data-src="videos/heldout_triangle_1_torresashley.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">50</span></td><td>Samantha Redifer</td><td>21.2%</td><td>30.0%</td><td>1.34</td><td><button class="play" data-src="videos/heldout_midvale_7_redifersamantha.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">50</span></td><td>Wilson Lu</td><td>21.2%</td><td>43.8%</td><td>0.77</td><td><button class="play" data-src="videos/heldout_midvale_7_luwilson.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">50</span></td><td>Davide Ciuffoli</td><td>21.2%</td><td>47.5%</td><td>1.26</td><td><button class="play" data-src="videos/heldout_9am_1_ciuffolidavide.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">50</span></td><td>Sai Karthik Magham</td><td>21.2%</td><td>51.2%</td><td>1.38</td><td><button class="play" data-src="videos/heldout_midvale_7_maghamsaikarthik.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">55</span></td><td>Krish Kumar</td><td>20.0%</td><td>35.0%</td><td>1.36</td><td><button class="play" data-src="videos/heldout_triangle_1_kumarkrish.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">55</span></td><td>Mathew Pham</td><td>20.0%</td><td>46.2%</td><td>0.88</td><td><button class="play" data-src="videos/heldout_9am_1_phammathew.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">57</span></td><td>Abhiram Voleti</td><td>17.5%</td><td>35.0%</td><td>1.33</td><td><button class="play" data-src="videos/heldout_midvale_7_voletiabhiram.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">57</span></td><td>Sankeerth Gandhari</td><td>17.5%</td><td>48.8%</td><td>1.13</td><td><button class="play" data-src="videos/heldout_midvale_7_gandharisankeerth.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">59</span></td><td>Rishvik Kambhampati</td><td>16.2%</td><td>22.5%</td><td>1.08</td><td><button class="play" data-src="videos/heldout_midvale_7_kambhampatirishvik.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">59</span></td><td>Max Lee</td><td>16.2%</td><td>31.2%</td><td>1.28</td><td><button class="play" data-src="videos/heldout_triangle_1_leemax.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">59</span></td><td>Serena Chang</td><td>16.2%</td><td>51.2%</td><td>1.03</td><td><button class="play" data-src="videos/hard_beverly_hills_intersection_1_changserena.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">62</span></td><td>Ajeeth Iyer</td><td>15.0%</td><td>42.5%</td><td>1.32</td><td><button class="play" data-src="videos/heldout_midvale_7_iyerajeeth.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">63</span></td><td>Khalid Romney</td><td>13.8%</td><td>15.0%</td><td>1.18</td><td><button class="play" data-src="videos/heldout_midvale_7_romneykhalid.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">64</span></td><td>Joseph Castaneda</td><td>12.5%</td><td>23.8%</td><td>1.17</td><td><button class="play" data-src="videos/heldout_triangle_1_castanedajoseph.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">65</span></td><td>Avi Verma</td><td>11.2%</td><td>18.8%</td><td>1.40</td><td><button class="play" data-src="videos/heldout_midvale_7_vermaavi.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class="ref-agent ref-baseline"><td><span class="">65</span></td><td>ViNT (base model) <span class="ref-badge ref-badge-baseline">Ref: Baseline</span></td><td>11.2%</td><td>42.5%</td><td>1.41</td><td><button class="play" data-src="videos/heldout_9am_1_ref_vintbase.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">67</span></td><td>Amber Yeung</td><td>8.8%</td><td>20.0%</td><td>1.43</td><td><button class="play" data-src="videos/heldout_midvale_7_yeungamber.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+</tbody>
+</table>
+</div></div>
+</section>
+<section>
+<div class="section-head"><h2>3D Gaussian Splatting</h2><div class="site-stats"><span><strong>32</strong> Models</span></div></div>
+<div class="panel-wrap"><div class="panel">
+<table>
+<thead><tr><th>Rank</th><th>Name</th><th>LPIPS</th><th>Video</th></tr></thead>
+<tbody>
+<tr class=""><td><span class="rank-1">🥇</span></td><td>Hannah Jin</td><td>0.478</td><td><button class="play" data-src="gs_videos/jinhannah.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="rank-2">🥈</span></td><td>Vikram Ganesan</td><td>0.483</td><td><button class="play" data-src="gs_videos/ganesanvikram.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="rank-3">🥉</span></td><td>Parkirat Sandhu</td><td>0.484</td><td><button class="play" data-src="gs_videos/sandhuparkirat.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">4</span></td><td>Tianyan Gao</td><td>0.488</td><td><button class="play" data-src="gs_videos/gaotianyan.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">4</span></td><td>Zhiheng Jiang</td><td>0.488</td><td><button class="play" data-src="gs_videos/jiangzhiheng.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">6</span></td><td>Eleanore Zhu</td><td>0.492</td><td><button class="play" data-src="gs_videos/zhueleanore.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">7</span></td><td>Asia Khalid</td><td>0.494</td><td><button class="play" data-src="gs_videos/khalidasia.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">7</span></td><td>Quentin Verhoeven</td><td>0.494</td><td><button class="play" data-src="gs_videos/verhoevenquentin.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">9</span></td><td>Selina Cheng</td><td>0.495</td><td><button class="play" data-src="gs_videos/chengselina.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">9</span></td><td>Om Phadke</td><td>0.495</td><td><button class="play" data-src="gs_videos/phadkeom.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">11</span></td><td>Mira Haldar</td><td>0.499</td><td><button class="play" data-src="gs_videos/haldarmira.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">11</span></td><td>Louis Tran</td><td>0.499</td><td><button class="play" data-src="gs_videos/tranlouis.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">13</span></td><td>Saatvik Sharma</td><td>0.500</td><td><button class="play" data-src="gs_videos/sharmasaatvik.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">14</span></td><td>Jiarui Liao</td><td>0.504</td><td><button class="play" data-src="gs_videos/liaojiarui.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">15</span></td><td>Shayla Kumaresan</td><td>0.506</td><td><button class="play" data-src="gs_videos/kumaresanshayla.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">16</span></td><td>Harris Song</td><td>0.507</td><td><button class="play" data-src="gs_videos/songharris.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">17</span></td><td>Alexander Wu</td><td>0.508</td><td><button class="play" data-src="gs_videos/wualexander.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">18</span></td><td>Jessica Li</td><td>0.513</td><td><button class="play" data-src="gs_videos/lijessica.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">19</span></td><td>Nina Kerr</td><td>0.515</td><td>&ndash;</td></tr>
+<tr class=""><td><span class="">20</span></td><td>Burak Arslan</td><td>0.519</td><td><button class="play" data-src="gs_videos/arslanburak.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">21</span></td><td>Samuel Lo</td><td>0.521</td><td><button class="play" data-src="gs_videos/losamuel.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">22</span></td><td>Julian Kim</td><td>0.523</td><td><button class="play" data-src="gs_videos/kimjulian.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">23</span></td><td>Mathias Kuchimpos</td><td>0.528</td><td><button class="play" data-src="gs_videos/kuchimposmathias.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">24</span></td><td>Benjamin Gelman</td><td>0.532</td><td><button class="play" data-src="gs_videos/gelmanbenjamin.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">25</span></td><td>Kyle Johnson</td><td>0.533</td><td><button class="play" data-src="gs_videos/johnsonkyle.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">26</span></td><td>Hao Gu</td><td>0.534</td><td><button class="play" data-src="gs_videos/guhao.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">26</span></td><td>Hana Yoon</td><td>0.534</td><td><button class="play" data-src="gs_videos/yoonhana.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">28</span></td><td>Annmarie Jessil</td><td>0.538</td><td><button class="play" data-src="gs_videos/jessilannmarie.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">29</span></td><td>Brandon Zhang</td><td>0.539</td><td><button class="play" data-src="gs_videos/zhangbrandon.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">30</span></td><td>Mingxuan Gao</td><td>0.540</td><td><button class="play" data-src="gs_videos/gaomingxuan.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">30</span></td><td>Luca Livigni</td><td>0.540</td><td><button class="play" data-src="gs_videos/livigniluca.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class=""><td><span class="">32</span></td><td>Di He</td><td>0.546</td><td><button class="play" data-src="gs_videos/hedi.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr class="ref-agent ref-baseline"><td><span class="">33</span></td><td>Baseline <span class="ref-badge ref-badge-baseline">Ref: Baseline</span></td><td>0.620</td><td><button class="play" data-src="gs_videos/baseline.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+</tbody>
+</table>
+</div></div>
+</section>
+<section>
+<div class="section-head"><h2>Driving in Your Own 3DGS Reconstruction</h2><div class="site-stats"><span><strong>18</strong> Student Reconstructions</span></div></div>
+<div class="panel-wrap"><div class="panel">
+<table>
+<thead><tr><th>Name</th><th>Video</th></tr></thead>
+<tbody>
+<tr><td>Benjamin Gelman</td><td><button class="play" data-src="ec_videos/gelmanbenjamin.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Mingxuan Gao</td><td><button class="play" data-src="ec_videos/gaomingxuan.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Saatvik Sharma</td><td><button class="play" data-src="ec_videos/sharmasaatvik.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Julian Kim</td><td><button class="play" data-src="ec_videos/kimjulian.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Louis Tran</td><td><button class="play" data-src="ec_videos/tranlouis.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Alexander Wu</td><td><button class="play" data-src="ec_videos/wualexander.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Vikram Ganesan</td><td><button class="play" data-src="ec_videos/ganesanvikram.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Kyle Johnson</td><td><button class="play" data-src="ec_videos/johnsonkyle.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Jessica Li</td><td><button class="play" data-src="ec_videos/lijessica.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Selina Cheng</td><td><button class="play" data-src="ec_videos/chengselina.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Zhiheng Jiang</td><td><button class="play" data-src="ec_videos/jiangzhiheng.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Eleanore Zhu</td><td><button class="play" data-src="ec_videos/zhueleanore.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Harris Song</td><td><button class="play" data-src="ec_videos/songharris.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Quentin Verhoeven</td><td><button class="play" data-src="ec_videos/verhoevenquentin.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Luca Livigni</td><td><button class="play" data-src="ec_videos/livigniluca.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Burak Arslan</td><td><button class="play" data-src="ec_videos/arslanburak.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Hao Gu</td><td><button class="play" data-src="ec_videos/guhao.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+<tr><td>Mira Haldar</td><td><button class="play" data-src="ec_videos/haldarmira.mp4" aria-label="Play video">&#9654; Play</button></td></tr>
+</tbody>
+</table>
+</div></div>
+</section>
+</main>
+<div id="modal"><div><video controls autoplay muted loop playsinline></video><p>Click outside the video to close</p></div></div>
+<script>
+for (const p of document.querySelectorAll('.panel')) { const pw = p.parentElement;
+  const chk = () => pw.classList.toggle('end', p.scrollTop + p.clientHeight >= p.scrollHeight - 4);
+  p.addEventListener('scroll', chk); chk(); }
+const m = document.getElementById('modal'), v = m.querySelector('video');
+for (const b of document.querySelectorAll('button.play')) b.onclick = () => { v.src = b.dataset.src; m.classList.add('open'); v.play(); };
+m.onclick = e => { if (e.target === m) { v.pause(); v.removeAttribute('src'); v.load(); m.classList.remove('open'); } };
+</script>
+</body>
+</html>
